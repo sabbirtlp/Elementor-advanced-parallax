@@ -1,0 +1,161 @@
+/**
+ * Elementor Advanced Parallax Pro — Frontend Styles
+ *
+ * Performance-focused CSS with CSS custom properties,
+ * layer isolation, hardware-acceleration, and scroll-reveal support.
+ *
+ * @package Elementor_Advanced_Parallax_Pro
+ * @version 1.1.0
+ */
+
+/* =================================================================
+ * CSS Custom Properties (Design Tokens)
+ * ================================================================= */
+
+:root {
+    --eapp-perspective:       1000px;
+    --eapp-transition-speed:  0.3s;
+    --eapp-float-amplitude:   10px;
+    --eapp-float-speed:       3s;
+    --eapp-layer-blur:        0px;
+    --eapp-backdrop-blur:     0px;
+    --eapp-depth-shift:       30px;
+    --eapp-rotate-range:      5deg;
+    --eapp-tilt-max:          15deg;
+    --eapp-zoom-scale:        1.15;
+    --eapp-zoom-origin:       center center;
+    --eapp-mouse-depth:       20px;
+    --eapp-scroll-depth:      40px;
+    --eapp-reveal-distance:   50px;
+    --eapp-reveal-duration:   0.8s;
+}
+
+/* =================================================================
+ * Base Element Styles
+ * ================================================================= */
+
+.eapp-parallax-element {
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    isolation: isolate;
+}
+
+/* =================================================================
+ * Background Parallax (Henrybuilt-style)
+ *
+ * A separate layer div is created by JS that holds the background.
+ * The original section's background is moved to this layer, and only
+ * the layer translates on scroll — content stays fixed.
+ * ================================================================= */
+
+.eapp-parallax-element[data-eapp-parallax*="bg_parallax"] {
+    overflow: hidden;
+    position: relative;
+}
+
+.eapp-bg-parallax-layer {
+    position: absolute;
+    top: -15%;
+    left: 0;
+    width: 100%;
+    height: 130%;
+    pointer-events: none;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    z-index: 0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* =================================================================
+ * Scroll Reveal (Henrybuilt-style fade-up)
+ *
+ * Elements start invisible and translate up + fade in.
+ * The JS engine controls the actual animation.
+ * ================================================================= */
+
+.eapp-parallax-element[data-eapp-parallax*="scroll_reveal"] {
+    will-change: transform, opacity;
+}
+
+/* =================================================================
+ * Layer System
+ * ================================================================= */
+
+.eapp-layer {
+    position: absolute;
+    inset: -20%;
+    width: 140%;
+    height: 140%;
+    pointer-events: none;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    contain: layout style;
+}
+
+.eapp-layer img,
+.eapp-layer svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =================================================================
+ * Floating Animation (CSS fallback / enhancement)
+ * ================================================================= */
+
+@keyframes eapp-float-y {
+    0%, 100% { transform: translate3d(0, calc(var(--eapp-float-amplitude) * -1), 0); }
+    50%      { transform: translate3d(0, var(--eapp-float-amplitude), 0); }
+}
+
+@keyframes eapp-float-xy {
+    0%   { transform: translate3d(calc(var(--eapp-float-amplitude) * -0.6), calc(var(--eapp-float-amplitude) * -1), 0); }
+    33%  { transform: translate3d(var(--eapp-float-amplitude), 0, 0); }
+    66%  { transform: translate3d(calc(var(--eapp-float-amplitude) * -0.3), var(--eapp-float-amplitude), 0); }
+    100% { transform: translate3d(calc(var(--eapp-float-amplitude) * -0.6), calc(var(--eapp-float-amplitude) * -1), 0); }
+}
+
+/* =================================================================
+ * Accessibility: Reduced Motion
+ * ================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .eapp-parallax-element,
+    .eapp-layer,
+    .eapp-bg-parallax-layer {
+        will-change: auto !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        filter: none !important;
+        opacity: 1 !important;
+    }
+}
+
+/* =================================================================
+ * Performance: contain & isolation
+ * ================================================================= */
+
+.eapp-parallax-element {
+    contain: layout style;
+}
+
+.eapp-parallax-element[data-eapp-parallax*="multi_layer"] {
+    overflow: hidden;
+    position: relative;
+}
+
+/* =================================================================
+ * Editor smoothing — prevent flickering during live edit
+ * ================================================================= */
+
+.elementor-editor-active .eapp-parallax-element {
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out, filter 0.2s ease-out;
+}

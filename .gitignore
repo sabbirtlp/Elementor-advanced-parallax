@@ -1,0 +1,25 @@
+# WordPress
+*.log
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (if ever added)
+node_modules/
+package-lock.json
+
+# Compiled
+*.min.js.map
+*.min.css.map

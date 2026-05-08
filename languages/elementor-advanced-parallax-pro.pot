@@ -1,0 +1,126 @@
+# Copyright (C) 2024 Developer Studio
+# This file is distributed under the same license as the Elementor Advanced Parallax Pro plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Elementor Advanced Parallax Pro 1.0.0\n"
+"Report-Msgid-Bugs-To: https://developer.example.com\n"
+"POT-Creation-Date: 2024-01-01 00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: elementor-advanced-parallax-pro.php
+msgid "Elementor Advanced Parallax Pro requires Elementor to be installed and activated."
+msgstr ""
+
+#: elementor-advanced-parallax-pro.php
+msgid "Elementor Advanced Parallax Pro requires Elementor %s or higher."
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "✦ Advanced Parallax Pro"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Enable Parallax"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Apply Preset"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Effect Type"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Mouse Move"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Scroll Parallax"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "3D Depth"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Floating Animation"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Tilt Hover"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Multi-Layer Parallax"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Zoom on Scroll"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Rotate on Scroll"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Blur Depth"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Opacity Motion"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Motion Controls"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Speed"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Direction"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Depth"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Scale"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Smoothness"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Sensitivity"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Responsive Settings"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Disable on Mobile"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Disable on Tablet"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Adaptive Performance"
+msgstr ""
+
+#: controls/class-parallax-controls.php
+msgid "Automatically reduce effect intensity on lower-end devices."
+msgstr ""

@@ -1,0 +1,189 @@
+/**
+ * Elementor Advanced Parallax Pro — Editor Panel Styles
+ *
+ * Premium dark-themed control panel styling that blends with
+ * Elementor's editor UI while feeling distinctly premium.
+ *
+ * @package Elementor_Advanced_Parallax_Pro
+ * @version 1.0.0
+ */
+
+/* =================================================================
+ * Design Tokens
+ * ================================================================= */
+
+:root {
+    --eapp-accent:          #7c5cfc;
+    --eapp-accent-glow:     rgba(124, 92, 252, 0.25);
+    --eapp-accent-hover:    #9b80fd;
+    --eapp-surface:         #1e1e2e;
+    --eapp-surface-light:   #2a2a3d;
+    --eapp-border:          rgba(255, 255, 255, 0.06);
+    --eapp-text:            #e2e2ef;
+    --eapp-text-muted:      #8888a0;
+    --eapp-radius:          8px;
+    --eapp-radius-sm:       6px;
+    --eapp-transition:      0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =================================================================
+ * Section Title Branding
+ * ================================================================= */
+
+.elementor-control-eapp_section .elementor-panel-heading-title,
+.elementor-control-section-eapp_section .elementor-panel-heading-title {
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, var(--eapp-accent), #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* =================================================================
+ * Control Wrappers
+ * ================================================================= */
+
+/* Controls inside our section */
+[class*="elementor-control-eapp_"] {
+    transition: background-color var(--eapp-transition);
+}
+
+[class*="elementor-control-eapp_"]:hover {
+    background-color: var(--eapp-surface-light);
+}
+
+/* =================================================================
+ * Toggle / Switcher Enhancement
+ * ================================================================= */
+
+[class*="elementor-control-eapp_"] .elementor-switch .elementor-switch-label {
+    border-radius: 20px;
+    transition: all var(--eapp-transition);
+}
+
+[class*="elementor-control-eapp_"] .elementor-switch input:checked + .elementor-switch-label {
+    background: linear-gradient(135deg, var(--eapp-accent), #a78bfa) !important;
+    box-shadow: 0 2px 12px var(--eapp-accent-glow);
+}
+
+/* =================================================================
+ * Slider Enhancement
+ * ================================================================= */
+
+[class*="elementor-control-eapp_"] .noUi-connect {
+    background: linear-gradient(90deg, var(--eapp-accent), #a78bfa) !important;
+    border-radius: 4px;
+}
+
+[class*="elementor-control-eapp_"] .noUi-handle {
+    border-color: var(--eapp-accent) !important;
+    box-shadow: 0 0 0 3px var(--eapp-accent-glow) !important;
+    transition: box-shadow var(--eapp-transition);
+    border-radius: 50% !important;
+    width: 16px !important;
+    height: 16px !important;
+    top: -6px !important;
+}
+
+[class*="elementor-control-eapp_"] .noUi-handle:hover {
+    box-shadow: 0 0 0 5px var(--eapp-accent-glow) !important;
+}
+
+/* =================================================================
+ * Select Dropdown
+ * ================================================================= */
+
+[class*="elementor-control-eapp_"] select {
+    border: 1px solid var(--eapp-border);
+    border-radius: var(--eapp-radius-sm);
+    transition: border-color var(--eapp-transition), box-shadow var(--eapp-transition);
+}
+
+[class*="elementor-control-eapp_"] select:focus {
+    border-color: var(--eapp-accent);
+    box-shadow: 0 0 0 3px var(--eapp-accent-glow);
+    outline: none;
+}
+
+/* =================================================================
+ * Headings / Dividers
+ * ================================================================= */
+
+[class*="elementor-control-eapp_"] .elementor-control-title {
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+}
+
+.elementor-control-eapp_motion_heading .elementor-control-title,
+.elementor-control-eapp_layers_heading .elementor-control-title,
+.elementor-control-eapp_responsive_heading .elementor-control-title {
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--eapp-accent) !important;
+    padding: 8px 0 4px;
+    border-bottom: 1px solid var(--eapp-border);
+    margin-bottom: 4px;
+}
+
+/* =================================================================
+ * Repeater (Layers)
+ * ================================================================= */
+
+[class*="elementor-control-eapp_"] .elementor-repeater-row-controls {
+    border-left: 3px solid var(--eapp-accent);
+    border-radius: var(--eapp-radius-sm);
+    transition: border-color var(--eapp-transition);
+}
+
+[class*="elementor-control-eapp_"] .elementor-repeater-row-controls:hover {
+    border-left-color: var(--eapp-accent-hover);
+}
+
+/* =================================================================
+ * Preset Selector Special Styling
+ * ================================================================= */
+
+.elementor-control-eapp_preset select {
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--eapp-surface), var(--eapp-surface-light));
+    color: var(--eapp-text);
+}
+
+/* =================================================================
+ * Micro-animations
+ * ================================================================= */
+
+@keyframes eapp-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+[class*="elementor-control-eapp_"] {
+    animation: eapp-fade-in 0.3s ease-out both;
+}
+
+/* Stagger child controls */
+[class*="elementor-control-eapp_"]:nth-child(2)  { animation-delay: 0.02s; }
+[class*="elementor-control-eapp_"]:nth-child(3)  { animation-delay: 0.04s; }
+[class*="elementor-control-eapp_"]:nth-child(4)  { animation-delay: 0.06s; }
+[class*="elementor-control-eapp_"]:nth-child(5)  { animation-delay: 0.08s; }
+[class*="elementor-control-eapp_"]:nth-child(6)  { animation-delay: 0.10s; }
+[class*="elementor-control-eapp_"]:nth-child(7)  { animation-delay: 0.12s; }
+[class*="elementor-control-eapp_"]:nth-child(8)  { animation-delay: 0.14s; }
+[class*="elementor-control-eapp_"]:nth-child(9)  { animation-delay: 0.16s; }
+[class*="elementor-control-eapp_"]:nth-child(10) { animation-delay: 0.18s; }
+
+/* =================================================================
+ * Tooltip / Description Enhancement
+ * ================================================================= */
+
+[class*="elementor-control-eapp_"] .elementor-control-field-description {
+    color: var(--eapp-text-muted);
+    font-size: 11px;
+    margin-top: 4px;
+    line-height: 1.4;
+}
